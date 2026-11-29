@@ -53,7 +53,7 @@ header p{margin:0;font-size:13px;color:#c9d1d9;letter-spacing:0}
 .answer p{margin:0 0 14px;font-size:16px;color:#2b3a49}
 .ref{background:#fbf8ee;border:1px solid var(--ivory2);border-radius:12px;padding:12px 14px}
 .ref cite{display:block;font-style:normal;font-weight:700;margin-bottom:4px}
-.ref q{display:block;quotes:"«" "»";color:#2b3a49}
+.ref q,.ref span{display:block;quotes:"«" "»";color:#2b3a49}
 .again{all:unset;margin-top:12px;font-size:14px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .again:focus-visible{outline:2px solid var(--gold)}
 footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-height:1.7}
@@ -73,7 +73,7 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
   <div class="label">سؤال قانوني <span>سؤال الأسبوع</span></div>
 
   <form class="card" id="card" novalidate>
-    <h1 class="q" id="qt">هل يجوز معاقبة شخص على فعل ارتكبه قبل صدور النظام الذي جرّمه؟</h1>
+    <h1 class="q" id="qt">هل يُلزم الشريك في الشركة ذات المسؤولية المحدودة بسداد ديونها من أمواله الخاصة؟</h1>
     <fieldset class="opts" aria-labelledby="qt" id="opts"></fieldset>
     <button class="confirm" id="confirm" type="submit" disabled>تأكيد الإجابة</button>
     <p class="hint" id="hint">اختر إجابة واحدة ثم اضغط «تأكيد الإجابة»</p>
@@ -81,11 +81,11 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
     <section class="answer" id="answer" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <h3>إجابة مختصرة</h3>
-      <p>لا يجوز. الأصل أنه لا جريمة ولا عقوبة إلا بنص، ولا يُعاقَب الشخص إلا على الأفعال التي ارتكبها بعد بدء العمل بالنص النظامي الذي يجرّمها؛ فالنظام الجديد لا يسري بأثر رجعي على ما سبقه من أفعال.</p>
+      <p>لا كأصل عام. للشركة ذات المسؤولية المحدودة ذمة مالية مستقلة عن ذمم الشركاء، ولا يُسأل الشريك عن ديونها إلا بقدر حصته في رأس المال. ويُستثنى من ذلك حالات يحددها النظام، كإساءة استخدام الشركة أو مخالفة أحكامه.</p>
       <h3>المرجع النظامي</h3>
       <div class="ref">
-        <cite>النظام الأساسي للحكم — المادة (38)</cite>
-        <q>العقوبة شخصية، ولا جريمة ولا عقوبة إلا بناءً على نص شرعي، أو نص نظامي، ولا عقاب إلا على الأعمال اللاحقة للعمل بالنص النظامي.</q>
+        <cite>نظام الشركات — أحكام الشركة ذات المسؤولية المحدودة</cite>
+        <span>نظام الشركات الصادر بالمرسوم الملكي رقم (م/132) وتاريخ 1/12/1443هـ: الشركة ذات المسؤولية المحدودة ذمتها مستقلة، ويكون الشريك مسؤولاً عن ديونها والتزاماتها بقدر حصته في رأس المال.</span>
       </div>
       <button class="again" type="button" id="again">أعد المحاولة</button>
     </section>
@@ -96,7 +96,7 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
 
 <script>
 {
-const OPTS=["نعم، إذا كان الفعل ضاراً بالمجتمع","لا، فلا عقاب إلا على الأفعال اللاحقة للعمل بالنص","نعم، إذا رأت المحكمة ذلك مناسباً"];
+const OPTS=["نعم، يتحمل الشريك ديون الشركة كاملة","لا، مسؤوليته بقدر حصته في رأس المال","نعم، يتقاسم الشركاء الديون بالتساوي"];
 const RIGHT=1;
 const tick='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#F5F0E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const card=document.getElementById('card'),opts=document.getElementById('opts'),btn=document.getElementById('confirm'),
