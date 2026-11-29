@@ -117,11 +117,13 @@ card.addEventListener('submit',e=>{
   r.insertAdjacentHTML('beforeend','<span class="tag">الإجابة الصحيحة</span>');
   verdict.textContent=ok?"إجابتك صحيحة، أحسنت.":"إجابتك غير صحيحة، والإجابة الصحيحة موضّحة أعلاه.";
   btn.hidden=true;hint.hidden=true;ans.classList.add('show');
+  try{window.goatcounter&&window.goatcounter.count({path:'llc-'+(ok?'correct':'wrong'),title:ok?'إجابة صحيحة — سؤال الشركات':'إجابة خاطئة — سؤال الشركات',event:true})}catch(_){}
   try{ans.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
 });
 document.getElementById('again').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
 render();
 }
 </script>
+<script data-goatcounter="https://jadlaw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
