@@ -45,6 +45,10 @@ header p{margin:0;font-size:13px;color:#c9d1d9;letter-spacing:0}
 .confirm:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .confirm[hidden]{display:none}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mut);text-align:center}
+.tag{flex-shrink:0;white-space:nowrap}
+.opt.right{flex-wrap:wrap}
+.opt.right>span:nth-of-type(2){flex:1 1 0;min-width:0}
+.opt.right .tag{flex:0 0 auto;margin-inline:38px 50%}
 .answer{display:none;margin-top:18px;border-top:1px solid rgba(201,161,74,.5);padding-top:16px}
 .answer.show{display:block;animation:in .35s ease}
 .verdict{font-weight:700;font-size:16px;margin:0 0 12px}
@@ -73,7 +77,7 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
   <div class="label">سؤال قانوني <span>سؤال الأسبوع</span></div>
 
   <form class="card" id="card" novalidate>
-    <h1 class="q" id="qt">في نظام المعاملات التجارية الجديد، إذا تكرّر منك إصدار شيك بدون رصيد… وش أقصى عقوبة؟</h1>
+    <h1 class="q" id="qt">تاجر له مبلغ عند تاجر آخر منذ 6 سنوات، ولم يرفع دعوى حتى اليوم. هل تُسمع دعواه؟</h1>
     <fieldset class="opts" aria-labelledby="qt" id="opts"></fieldset>
     <button class="confirm" id="confirm" type="submit" disabled>تأكيد الإجابة</button>
     <p class="hint" id="hint">اختر إجابة واحدة ثم اضغط «تأكيد الإجابة»</p>
@@ -81,11 +85,11 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
     <section class="answer" id="answer" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <h3>إجابة مختصرة</h3>
-      <p>أقصى عقوبة عند التكرار: السجن حتى 5 سنوات وغرامة حتى 100 ألف ريال، أو إحداهما، إذا عاد الشخص للجريمة خلال 3 سنوات من تاريخ الحكم عليه. وفي المرة الأولى: السجن حتى 3 سنوات وغرامة حتى 50 ألف ريال، أو إحداهما. ويُعمل بالنظام بعد 180 يومًا من نشره في 13 نوفمبر 2026.</p>
+      <p>مهلة رفع الدعوى التجارية خمس سنوات من نشوء الحق، وفق المادة 24 من نظام المحاكم التجارية. وبعدها لا تُسمع الدعوى من حيث الأصل، إلا بإقرار المدين أو عذر تقبله المحكمة.</p>
       <h3>المرجع النظامي</h3>
       <div class="ref">
-        <cite>نظام المعاملات التجارية — المادة (263)</cite>
-        <q>دون إخلال بأي عقوبة أشد منصوص عليها في نظام آخر، يعاقب بالسجن مدة لا تزيد على (ثلاث) سنوات وبغرامة لا تزيد على (50,000) خمسين ألف ريال، أو بإحدى هاتين العقوبتين، كل من: أ- سحب شيكًا ليس له مقابل وفاء قائم وقابل للسحب، أو يكون له مقابل وفاء أقل من قيمته… وإذا عاد الجاني إلى ارتكاب أيّ من هذه الجرائم خلال (ثلاث) سنوات من تاريخ الحكم عليه في أي منها، عوقب بالسجن مدة لا تزيد على (خمس) سنوات وبغرامة لا تزيد على (100,000) مائة ألف ريال، أو بإحدى هاتين العقوبتين.</q>
+        <cite>نظام المحاكم التجارية — المادة (24)</cite>
+        <q>فيما لم يرد به نص خاص، لا تسمع الدعاوى التي تختص بنظرها المحكمة بعد مضي (خمس) سنوات من تاريخ نشوء الحق المدعى به، ما لم يقر المدعى عليه بالحق أو يتقدم المدعي بعذر تقبله المحكمة.</q>
       </div>
       <button class="again" type="button" id="again">أعد المحاولة</button>
     </section>
@@ -96,8 +100,8 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
 
 <script>
 {
-const OPTS=["غرامة مالية بسيطة فقط","إيقاف حسابك البنكي فقط","سجن حتى 5 سنوات وغرامة حتى 100 ألف"];
-const RIGHT=2;
+const OPTS=["نعم، فالحق لا يتأثر بمرور الوقت","لا تُسمع من حيث الأصل، إلا بإقرار المدين أو عذر تقبله المحكمة","نعم، إذا كان المبلغ كبيرًا"];
+const RIGHT=1;
 const tick='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#F5F0E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const card=document.getElementById('card'),opts=document.getElementById('opts'),btn=document.getElementById('confirm'),
       ans=document.getElementById('answer'),verdict=document.getElementById('verdict'),hint=document.getElementById('hint');
@@ -117,7 +121,7 @@ card.addEventListener('submit',e=>{
   r.insertAdjacentHTML('beforeend','<span class="tag">الإجابة الصحيحة</span>');
   verdict.textContent=ok?"إجابتك صحيحة، أحسنت.":"إجابتك غير صحيحة، والإجابة الصحيحة موضّحة أعلاه.";
   btn.hidden=true;hint.hidden=true;ans.classList.add('show');
-  try{window.goatcounter&&window.goatcounter.count({path:'cheque-'+(ok?'correct':'wrong'),title:ok?'إجابة صحيحة — سؤال الشيك بدون رصيد':'إجابة خاطئة — سؤال الشيك بدون رصيد',event:true})}catch(_){}
+  try{window.goatcounter&&window.goatcounter.count({path:'limitation-'+(ok?'correct':'wrong'),title:ok?'إجابة صحيحة — سؤال الحق التجاري المتأخر':'إجابة خاطئة — سؤال الحق التجاري المتأخر',event:true})}catch(_){}
   try{ans.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
 });
 document.getElementById('again').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
