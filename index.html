@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1C2A38">
 <title>سؤال قانوني | جاد العبدالله</title>
+<meta name="claude:search" content="سؤال قانوني أسبوعي تفاعلي من مكتب محاماة. يختار الزائر إجابة من ثلاثة خيارات، ثم تظهر له النتيجة وإجابة مختصرة والمرجع النظامي. خلفية كحلية وبطاقة عاجية بإطار ذهبي. اختبار، سؤال وجواب.">
 <style>
 /* VOICE: formal and quiet — an official card handed to the visitor by the office
    IDEA: a printed ivory "legal question" card issued from the office's account
@@ -38,17 +39,13 @@ header p{margin:0;font-size:13px;color:#c9d1d9;letter-spacing:0}
 .opt:has(input:checked) .mark svg{opacity:1}
 .opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
 .locked .opt{cursor:default}
-.opt .tag{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--navy);background:rgba(201,161,74,.28);padding:2px 10px;border-radius:99px;white-space:nowrap}
+.opt .tag{flex:none;margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--navy);background:rgba(201,161,74,.28);padding:2px 10px;border-radius:99px;white-space:nowrap}
 .opt.right{border-color:var(--gold)}
 .confirm{display:block;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:700 18px Tajawal,sans-serif;cursor:pointer}
 .confirm:disabled{opacity:.45;cursor:not-allowed}
 .confirm:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .confirm[hidden]{display:none}
 .hint{margin:8px 0 0;font-size:13px;color:var(--mut);text-align:center}
-.tag{flex-shrink:0;white-space:nowrap}
-.opt.right{flex-wrap:wrap}
-.opt.right>span:nth-of-type(2){flex:1 1 0;min-width:0}
-.opt.right .tag{flex:0 0 auto;margin-inline:38px 50%}
 .answer{display:none;margin-top:18px;border-top:1px solid rgba(201,161,74,.5);padding-top:16px}
 .answer.show{display:block;animation:in .35s ease}
 .verdict{font-weight:700;font-size:16px;margin:0 0 12px}
@@ -57,7 +54,8 @@ header p{margin:0;font-size:13px;color:#c9d1d9;letter-spacing:0}
 .answer p{margin:0 0 14px;font-size:16px;color:#2b3a49}
 .ref{background:#fbf8ee;border:1px solid var(--ivory2);border-radius:12px;padding:12px 14px}
 .ref cite{display:block;font-style:normal;font-weight:700;margin-bottom:4px}
-.ref q,.ref span{display:block;quotes:"«" "»";color:#2b3a49}
+.ref cite a{color:inherit;text-underline-offset:4px}
+.ref q{display:block;quotes:"«" "»";color:#2b3a49}
 .again{all:unset;margin-top:12px;font-size:14px;color:var(--navy);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .again:focus-visible{outline:2px solid var(--gold)}
 footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-height:1.7}
@@ -77,7 +75,7 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
   <div class="label">سؤال قانوني <span>سؤال الأسبوع</span></div>
 
   <form class="card" id="card" novalidate>
-    <h1 class="q" id="qt">تاجر له مبلغ عند تاجر آخر، حلّ موعد سداده قبل 6 سنوات، ولم يرفع دعوى حتى اليوم. هل تُسمع دعواه؟</h1>
+    <h1 class="q" id="qt">صدر ضدك حكم ابتدائي واستلمت نسخته، وبعد 45 يومًا قررت تستأنف. هل يُقبل استئنافك؟</h1>
     <fieldset class="opts" aria-labelledby="qt" id="opts"></fieldset>
     <button class="confirm" id="confirm" type="submit" disabled>تأكيد الإجابة</button>
     <p class="hint" id="hint">اختر إجابة واحدة ثم اضغط «تأكيد الإجابة»</p>
@@ -85,11 +83,11 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
     <section class="answer" id="answer" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <h3>إجابة مختصرة</h3>
-      <p>مهلة رفع الدعوى التجارية خمس سنوات من نشوء الحق، ما لم يرد نص خاص بمدة أخرى. وفي الديون تبدأ المهلة من يوم استحقاق السداد. وبعدها لا تُسمع الدعوى من حيث الأصل، إلا بإقرار المدين أو عذر تقبله المحكمة.</p>
+      <p>لا من حيث الأصل. مهلة طلب الاستئناف 30 يومًا، و10 أيام في المسائل المستعجلة. وإذا انتهت دون اعتراض، سقط حقك واكتسب الحكم القطعية، إلا في حالات استثناها النظام.</p>
       <h3>المرجع النظامي</h3>
       <div class="ref">
-        <cite>نظام المحاكم التجارية — المادة (24)</cite>
-        <q>فيما لم يرد به نص خاص، لا تسمع الدعاوى التي تختص بنظرها المحكمة بعد مضي (خمس) سنوات من تاريخ نشوء الحق المدعى به، ما لم يقر المدعى عليه بالحق أو يتقدم المدعي بعذر تقبله المحكمة.</q>
+        <cite><a href="https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f0eaae46-9f84-40ee-815e-a9a700f268b3/1" target="_blank" rel="noopener">نظام المرافعات الشرعية</a> — المادة (187)</cite>
+        <q>مدة الاعتراض بطلب الاستئناف أو التدقيق ثلاثون يومًا، ويستثنى من ذلك الأحكام الصادرة في المسائل المستعجلة فتكون عشرة أيام. فإذا لم يقدم المعترض اعتراضه خلال هاتين المدتين سقط حقه في طلب الاستئناف أو التدقيق…</q>
       </div>
       <button class="again" type="button" id="again">أعد المحاولة</button>
     </section>
@@ -100,7 +98,7 @@ footer{margin-top:20px;text-align:center;font-size:13px;color:#9aa6b2;line-heigh
 
 <script>
 {
-const OPTS=["نعم، فالحق لا يتأثر بمرور الوقت","لا تُسمع من حيث الأصل، إلا بإقرار المدين أو عذر تقبله المحكمة","نعم، إذا كان المبلغ كبيرًا"];
+const OPTS=["نعم، الاستئناف متاح في أي وقت","لا، لأن المهلة 30 يومًا من حيث الأصل","نعم، إذا كان المبلغ كبيرًا"];
 const RIGHT=1;
 const tick='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8" fill="none" stroke="#F5F0E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const card=document.getElementById('card'),opts=document.getElementById('opts'),btn=document.getElementById('confirm'),
@@ -121,13 +119,11 @@ card.addEventListener('submit',e=>{
   r.insertAdjacentHTML('beforeend','<span class="tag">الإجابة الصحيحة</span>');
   verdict.textContent=ok?"إجابتك صحيحة، أحسنت.":"إجابتك غير صحيحة، والإجابة الصحيحة موضّحة أعلاه.";
   btn.hidden=true;hint.hidden=true;ans.classList.add('show');
-  try{window.goatcounter&&window.goatcounter.count({path:'limitation-'+(ok?'correct':'wrong'),title:ok?'إجابة صحيحة — سؤال الحق التجاري المتأخر':'إجابة خاطئة — سؤال الحق التجاري المتأخر',event:true})}catch(_){}
   try{ans.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(_){}
 });
 document.getElementById('again').onclick=()=>{render();window.scrollTo({top:0,behavior:'smooth'})};
 render();
 }
 </script>
-<script data-goatcounter="https://jadlaw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
